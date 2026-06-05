@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Electricity Bill Splitter</title>
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background-color: #f0f4f8;
+        padding: 40px 20px;
+        display: flex;
+        justify-content: center;
+      }
+      .container {
+        background-color: #ffffff;
+        padding: 30px 40px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        max-width: 500px;
+        width: 100%;
+      }
+      h2 {
+        text-align: center;
+        color: #2c3e50;
+        margin-bottom: 20px;
+      }
+      label {
+        font-weight: bold;
+        margin-top: 10px;
+      }
+      input {
+        width: 100%;
+        padding: 10px;
+        margin: 5px 0 15px 0;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 16px;
+      }
+      .buttons {
+        display: flex;
+        justify-content: space-between;
+      }
+      button {
+        padding: 10px 20px;
+        font-size: 16px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      button.calculate {
+        background-color: #3498db;
+        color: #fff;
+      }
+      button.reset {
+        background-color: #e74c3c;
+        color: #fff;
+      }
+      .result {
+        margin-top: 25px;
+        padding: 15px;
+        background-color: #ecf0f1;
+        border-left: 5px solid #3498db;
+        font-size: 16px;
+        line-height: 1.6;
+        border-radius: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Electricity Bill Splitter (Unit Wise)</h2>
+      <label for="totalBill">Total Bill (₹):</label>
+      <input type="number" id="totalBill" value="" min="0" />
+      <label for="units1">Home 1 Units:</label>
+      <input type="number" id="units1" value="" min="0" />
+      <label for="units2">Home 2 Units:</label>
+      <input type="number" id="units2" value="" min="0" />
+      <label for="units3">Home 3 Units:</label>
+      <input type="number" id="units3" value="" min="0" />
+      <div class="buttons">
+        <button class="calculate" onclick="calculate()">Calculate</button>
+        <button class="reset" onclick="resetForm()">Reset</button>
+      </div>
+      <div class="result" id="result"></div>
+    </div>
+    <script>
+      function calculate() {
+        const totalBill = parseFloat(
+          document.getElementById("totalBill").value
+        );
+        const units1 = parseFloat(document.getElementById("units1").value);
+        const units2 = parseFloat(document.getElementById("units2").value);
+        const units3 = parseFloat(document.getElementById("units3").value);
+        const totalUnits = units1 + units2 + units3;
+        if (totalUnits === 0 || isNaN(totalBill)) {
+          document.getElementById("result").innerHTML =
+            "<strong>Please enter valid values.</strong>";
+          return;
+        }
+        const ratePerUnit = totalBill / totalUnits;
+        let cost1 = Math.round(units1 * ratePerUnit);
+        let cost2 = Math.round(units2 * ratePerUnit);
+        let cost3 = Math.round(units3 * ratePerUnit);
+        let roundedTotal = cost1 + cost2 + cost3;
+        let diff = totalBill - roundedTotal;
+        if (diff !== 0) {
+          cost2 += diff;
+          document.getElementById(
+            "result"
+          ).innerHTML = ` <strong>Split Result:</strong><br> 🔹 Home 1: ₹ ${cost1} <br> 🔹 Home 2: ₹ ${cost2} <br> 🔹 Home 3: ₹ ${cost3} <br><br> 
+          <strong>Total: ₹ ${cost1 + cost2 + cost3} </strong> `;
+        }
+        function resetForm() {
+          document.getElementById("totalBill").value = 0;
+          document.getElementById("units1").value = 0;
+          document.getElementById("units2").value = 0;
+          document.getElementById("units3").value = 0;
+          document.getElementById("result").innerHTML = "";
+        }
+      }
+    </script>
+  </body>
+</html>
